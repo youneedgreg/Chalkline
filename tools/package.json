@@ -1,0 +1,20 @@
+{
+  "name": "chalkline-tools",
+  "private": true,
+  "description": "Node tests and evaluation scripts for Chalkline's core logic (Assets/Scripts/Core).",
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "eval:corners": "tsx eval/corner-error.ts",
+    "eval:routes": "tsx eval/route-report.ts",
+    "eval:walk": "tsx eval/walk-sim.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@vitest/coverage-v8": "2.1.8",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}
