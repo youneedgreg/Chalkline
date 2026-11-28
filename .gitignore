@@ -1,0 +1,58 @@
+# Shipped by Lens Studio
+
+# The lines below are automatically generated and updated by Lens Studio.
+# Please do not modify them manually, as changes will be overwritten each time!
+# If you want to make changes to this file, please put them either above or below this section.
+
+Cache/**
+PluginsUserPreferences/**
+Support/**
+BackUp/**
+Workspaces/**
+.vscode/**
+/jsconfig.json
+/tsconfig.json
+.DS_Store
+/spk_debug_key.pem
+*.lock
+
+# Shipped by Lens Studio
+# Lens Studio caches, build output and per-machine files
+Cache/**
+PluginsUserPreferences/**
+Support/**
+BackUp/**
+Workspaces/**
+.vscode/**
+/jsconfig.json
+/spk_debug_key.pem
+*.lock
+*.lspkg.bak
+
+# LEAF plugin settings and the MCP virtual-scene snapshot (tooling, regenerated)
+leaf_plugin_settings.json
+.virtual-scene.json
+# Editor plugins unpacked from installed packages (identical copies of what's in Packages/*.lspkg)
+Plugins/
+
+# Node tooling
+tools/node_modules/
+tools/coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets, never committed
+.env
+.env.*
+
+# BEGIN Lens Studio managed Agents-Docs block
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
+.codex/config.toml
+.claude/settings.local.json
+ls-live-instance.json
+ls-live-instance.json.tmp
+# END Lens Studio managed Agents-Docs block
