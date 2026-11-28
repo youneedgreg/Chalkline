@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/b8b7c034-1945-4ed3-96e8-a1e20fb0c9b9>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> bb80cc6a-7ee0-4881-a6dd-987de344cc9e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> bb80cc6a-7ee0-4881-a6dd-987de344cc9e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> d93ea290-b6c3-4373-8327-b3f33a6ed892
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/d93ea290-b6c3-4373-8327-b3f33a6ed892>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 398d9ff0-0d61-4ed0-9833-4006c92eb86a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    drawRoot: false
+    lineMaterial: false
+    posesPerFrame: false
+    standInField: false
+    standInTrolley: false
+    standIns: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      lineMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      drawRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      standIns: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      standInField: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      standInTrolley: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      posesPerFrame: !<float> 8.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject cameraObject {"hint":"The world camera (Camera Object)"}'
+    - '// @input Asset.Material lineMaterial {"hint":"Unlit, two-sided, alpha-blended material the lines are cloned from"}'
+    - '// @input SceneObject drawRoot {"hint":"Parent for everything drawn on the grass"}'
+    - '// @input SceneObject standIns {"hint":"Stand-ins shown in the preview only (field, trolley, label); hidden on the glasses"}'
+    - '// @input SceneObject standInField {"hint":"The stand-in grass field; pinches on it land on the ground (preview)"}'
+    - "// @input SceneObject standInTrolley {\"hint\":\"The stand-in trolley, in place of the marker's wheel (preview)\"}"
+    - '// @input float posesPerFrame = 8 {"hint":"Scripted poses replayed per preview frame (time compression for simulated walks)"}'
