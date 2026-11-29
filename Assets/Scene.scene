@@ -484,7 +484,7 @@
   ScriptInputs:
     "":
       cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
-      lineMaterial: !<reference.Material> e4bf2ef0-910f-402c-8b6c-6cc6a215b0d9
+      lineMaterial: !<reference.Material> 0e77a58d-50c3-4f54-84ad-f67b06c1867f
       drawRoot: !<reference.SceneObject> 557f71ed-4e44-4cae-8403-74255c90c5eb
       standIns: !<reference.SceneObject> fecf979d-84f8-4955-9c48-f2f32f38b681
       standInField: !<reference.SceneObject> 1048a4ec-967f-4b1e-a162-ea38a7e9f71d

@@ -167,7 +167,7 @@ export class PitchView {
   private drawPainted(f: EngineFrame, y: number): void {
     for (let i = 0; i < f.painted.length; i++) {
       if (!this.painted[i]) this.painted.push(this.ribbonObj(`Painted ${i}`));
-      this.drawPath(this.painted[i], f.painted[i], PAINT_WIDTH_CM, y, this.mat("white", 0.5));
+      this.drawPath(this.painted[i], f.painted[i], PAINT_WIDTH_CM, y, this.mat("white", 0.5, 1));
     }
     for (let i = f.painted.length; i < this.painted.length; i++) this.painted[i].obj.enabled = false;
   }
@@ -361,14 +361,18 @@ export class PitchView {
     if (p) o.getTransform().setWorldPosition(new vec3(p.x, y + 0.5, p.z));
   }
 
-  /** A material per colour and brightness, cloned once from the line material. */
-  private mat(colour: LineColour, alpha: number): Material {
-    const key = `${colour}:${alpha.toFixed(2)}`;
+  /**
+   * A material per colour, brightness and chalkiness, cloned once from the line material.
+   * `chalk` 0 is a clean guide with soft edges; 1 is painted chalk (grain, ragged edges).
+   */
+  private mat(colour: LineColour, alpha: number, chalk = 0): Material {
+    const key = `${colour}:${alpha.toFixed(2)}:${chalk}`;
     let m = this.mats.get(key);
     if (!m) {
       m = this.baseMat.clone();
       const c = COLOURS[colour];
       m.mainPass.baseColor = new vec4(c.x, c.y, c.z, alpha);
+      m.mainPass.chalk = chalk;
       this.mats.set(key, m);
     }
     return m;
