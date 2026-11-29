@@ -9,7 +9,8 @@ import { InteractionManager } from "InteractionKit.lspkg/Core/InteractionManager
 import { Vec2 } from "../Core/ChalkMath";
 import { ChalklineEngine, EngineFrame, HeadPose } from "../Core/ChalklineEngine";
 import { FormatId } from "../Core/Formats";
-import { outerCorners } from "../Core/PitchModel";
+import { PitchPlan, outerCorners } from "../Core/PitchModel";
+import { RoutePlan } from "../Core/Route";
 import { PitchFrame, toWorld } from "../Core/SetOut";
 import { PitchView } from "./PitchView";
 import { CameraPoseSource, PoseSource, ScriptedPoseSource, TimedPose } from "./PoseSources";
@@ -59,6 +60,7 @@ export class ChalklineController extends BaseScriptComponent {
   private cornerCache: Vec2[] | null = null;
   private onDevice = false;
   private worldQuery: HitTestSession | null = null;
+  private walkPerFrame: number | null = null;
 
   onAwake(): void {
     this.cameraT = this.cameraObject.getTransform();
@@ -128,9 +130,10 @@ export class ChalklineController extends BaseScriptComponent {
     this.ensureScripted(pose).hold(pose);
   }
 
-  /** Replay a walk, `posesPerFrame` steps per preview frame. */
-  playWalk(poses: TimedPose[]): void {
+  /** Replay a walk, `perFrame` steps per preview frame (default `posesPerFrame`). */
+  playWalk(poses: TimedPose[], perFrame?: number): void {
     if (poses.length === 0) return;
+    this.walkPerFrame = perFrame ?? null;
     this.ensureScripted(poses[0].pose).play(poses);
   }
 
@@ -156,6 +159,19 @@ export class ChalklineController extends BaseScriptComponent {
     return this.engine.currentMode;
   }
 
+  /** Read-only views of the engine's pitch, frame and route, for scripted walks. */
+  get pitchPlan(): PitchPlan | null {
+    return this.engine.pitchPlan;
+  }
+
+  get pitchFrame(): PitchFrame | null {
+    return this.engine.pitchFrame;
+  }
+
+  get routePlan(): RoutePlan | null {
+    return this.engine.routePlan;
+  }
+
   /** The pitch's outer corners A, B, C, D in world centimetres, from the engine's frame and plan. */
   get corners(): Vec2[] | null {
     const f = this.engine.pitchFrame;
@@ -178,7 +194,7 @@ export class ChalklineController extends BaseScriptComponent {
   private onUpdate(): void {
     const dt = getDeltaTime();
     if (this.scripted && this.scripted.remaining > 0) {
-      const n = Math.max(1, Math.floor(this.posesPerFrame));
+      const n = Math.max(1, Math.floor(this.walkPerFrame ?? this.posesPerFrame));
       for (let i = 0; i < n; i++) {
         const s = this.scripted.next();
         if (!s) break;
@@ -187,7 +203,7 @@ export class ChalklineController extends BaseScriptComponent {
     } else {
       this.last = this.engine.step(this.currentPose(), dt);
     }
-    this.view.draw(this.last, this.corners, this.pinchB);
+    this.view.draw(this.last, this.corners, this.pinchB, dt);
     this.placeTrolley();
   }
 
