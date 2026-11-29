@@ -1,0 +1,83 @@
+- !<AssetImportMetadata/0ae03bcd-43c2-4e07-a3bf-a912481998a8>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 949ef399-3c7e-4060-a157-7b36a351e88d
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 949ef399-3c7e-4060-a157-7b36a351e88d
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6298d14d-af96-4b27-9378-3a21c0efe108
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6298d14d-af96-4b27-9378-3a21c0efe108>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5d60ce87-c508-40d8-be54-e920cb35843f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    button11v11: false
+    button5v5: false
+    button7v7: false
+    button9v9: false
+    calibrateGroup: false
+    checkGroup: false
+    controller: false
+    flipButton: false
+    formatGroup: false
+    instruction: false
+    looksRightButton: false
+    redoButton: false
+    trolleyButton: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controller: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      formatGroup: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      button5v5: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      button7v7: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      button9v9: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      button11v11: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      checkGroup: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      flipButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      redoButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      looksRightButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      calibrateGroup: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      trolleyButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      instruction: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 controller
+    - // @input SceneObject formatGroup
+    - // @input SceneObject button5v5
+    - // @input SceneObject button7v7
+    - // @input SceneObject button9v9
+    - // @input SceneObject button11v11
+    - // @input SceneObject checkGroup
+    - // @input SceneObject flipButton
+    - // @input SceneObject redoButton
+    - // @input SceneObject looksRightButton
+    - // @input SceneObject calibrateGroup
+    - // @input SceneObject trolleyButton
+    - // @input SceneObject instruction

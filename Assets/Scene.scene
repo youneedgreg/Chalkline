@@ -5,6 +5,11 @@
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
+    - !<own> fecf979d-84f8-4955-9c48-f2f32f38b681
+    - !<own> 557f71ed-4e44-4cae-8403-74255c90c5eb
+    - !<own> bf32a0ed-6ba9-4fdd-a5bb-63add2f33f6e
+    - !<own> fd483125-3fc6-4aa3-ab5e-3c1035e20cb9
+    - !<own> 81d20ca8-6286-4a62-9f17-09c248b68cb1
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -256,6 +261,24 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/08e0ee61-bd0d-48b1-9ed8-d3a67b7687d0>
+  PrefabRemaps:
+    []
+  Name: Format Buttons
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -22.000000, z: -100.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ad3ae4f3-a371-4324-b6bb-77021cee437a
+    - !<own> f5698322-466d-4e30-afa7-d3a4690ac655
+    - !<own> 9dcd3e03-eea6-4d1d-8dd1-9dd89e3afbbe
+    - !<own> fcf00b0c-227c-43ce-8aca-eccd88091bf8
+  Components:
+    []
 - !<SceneObject/08e3cc22-f2e1-49fb-9ddc-145fe6547ce3>
   PrefabRemaps:
     []
@@ -361,6 +384,21 @@
     - !<own> 9e373d68-993f-4c8f-83a0-6644f1d9fefd
   Components:
     []
+- !<SceneObject/1048a4ec-967f-4b1e-a162-ea38a7e9f71d>
+  PrefabRemaps:
+    []
+  Name: Stand-in field (preview only)
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -173.000000, z: -2150.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> fad596e5-603d-4ca6-9b3c-0d63b27b53ba
+  Components:
+    []
 - !<SceneObject/10f60da2-2196-40ad-9e72-8a6bc7e86f35>
   PrefabRemaps:
     []
@@ -433,6 +471,29 @@
     - !<own> a6af4948-9adc-4052-ae22-db902dd2764e
   Components:
     []
+- !<ScriptComponent/14fb9f14-2a28-4b5c-83e3-f7cfd3ee3d02>
+  PrefabRemaps:
+    []
+  Name: ChalklineController
+  Enabled: true
+  ScriptAsset: !<reference> bb80cc6a-7ee0-4881-a6dd-987de344cc9e
+  ScriptInputsDefault:
+    posesPerFrame: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      lineMaterial: !<reference.Material> e4bf2ef0-910f-402c-8b6c-6cc6a215b0d9
+      drawRoot: !<reference.SceneObject> 557f71ed-4e44-4cae-8403-74255c90c5eb
+      standIns: !<reference.SceneObject> fecf979d-84f8-4955-9c48-f2f32f38b681
+      standInField: !<reference.SceneObject> 1048a4ec-967f-4b1e-a162-ea38a7e9f71d
+      standInTrolley: !<reference.SceneObject> 59cfe287-c110-43f1-bc48-0fd4d169ca11
+      posesPerFrame: !<float> 8.000000
+      chime: !<reference.AudioTrackAsset> 461fe8ef-bd83-4a3a-be2f-1866da9ceb26
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/181c239f-175e-4912-94fc-d37a2599b2d6>
   PrefabRemaps:
     []
@@ -645,6 +706,21 @@
     - !<own> a7da4af4-3d84-4acd-a31e-920a56b4c5c8
   Components:
     []
+- !<SceneObject/2e8b0826-0f18-45da-b04c-c0cf8a71e8a1>
+  PrefabRemaps:
+    []
+  Name: "Label: stand-in, preview only"
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -150.000000, y: -110.000000, z: -400.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f4b6c823-9d75-43ab-a7d2-73a9ae0f3b8a
 - !<RenderMeshVisual/335c5f8b-2917-49e8-8af5-220696e9bc09>
   PrefabRemaps:
     []
@@ -911,6 +987,21 @@
     - !<own> 46b79537-a269-46f1-9483-500d7a4170d6
   Components:
     []
+- !<SceneObject/557f71ed-4e44-4cae-8403-74255c90c5eb>
+  PrefabRemaps:
+    []
+  Name: Pitch Drawing
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/58ef319f-850e-40dd-8295-e6dc36ab4854>
   PrefabRemaps:
     []
@@ -924,6 +1015,36 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> bf2095b6-c6f8-48c8-b840-e0a6cec0dc99
+  Components:
+    []
+- !<SceneObject/59cfe287-c110-43f1-bc48-0fd4d169ca11>
+  PrefabRemaps:
+    []
+  Name: Stand-in trolley (preview only)
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -173.000000, z: -90.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d747a486-09af-4f5e-a418-5983f1a06782
+  Components:
+    []
+- !<SceneObject/5b334f1d-bed4-4391-a80d-a7cf07e93890>
+  PrefabRemaps:
+    []
+  Name: Flip Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<ScriptComponent/5f153ad7-2baa-4fd9-a298-0dcfad86da3b>
@@ -950,6 +1071,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/5f5fc32c-3876-46ab-bbe8-27ccc7ae4ca0>
+  PrefabRemaps:
+    []
+  Name: Redo Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<ScriptComponent/62967490-d66e-4479-8829-e5c9da5b5b57>
   PrefabRemaps:
     []
@@ -1011,6 +1147,22 @@
     - !<own> 80574bd1-697b-4bb5-b9ce-13b340146d82
   Components:
     - !<own> ccf4d3bc-d3c2-4580-b9c5-62f164ef7eef
+- !<ScriptComponent/68629adb-f188-4861-b458-21e8236b971d>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  ScriptAsset: !<reference> 091cbeb7-9107-4f41-9a94-622dd4fd0f00
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/6a7a67db-5675-49bb-8f31-ba0588e3cffc>
   PrefabRemaps:
     []
@@ -1176,6 +1328,21 @@
     []
   Components:
     - !<own> c8e031d3-a8a1-468a-a419-427f8556de4c
+- !<SceneObject/789c3adc-ddd1-4169-ac56-72fe4572473b>
+  PrefabRemaps:
+    []
+  Name: Calibrate Buttons
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -22.000000, z: -100.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a3c648bd-06f7-48e7-a19a-a0cff77ff8c6
+  Components:
+    []
 - !<SceneObject/7aa85bd8-d423-42cd-b190-473711e94929>
   PrefabRemaps:
     []
@@ -1270,6 +1437,21 @@
     []
   Components:
     - !<own> 335c5f8b-2917-49e8-8af5-220696e9bc09
+- !<SceneObject/81d20ca8-6286-4a62-9f17-09c248b68cb1>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 68629adb-f188-4861-b458-21e8236b971d
 - !<SceneObject/82a4b4e8-283b-441c-8b94-9fdc50c958f2>
   PrefabRemaps:
     []
@@ -1448,6 +1630,26 @@
     - !<own> e9454e66-5d09-4a8a-bcd7-dea762326a48
   Components:
     []
+- !<RenderMeshVisual/96b38876-a887-4754-b9d3-39b294185f21>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9fc83b9a-6d3d-44c7-b8d7-e9da855f702a
+  Mesh: !<reference> f75bc6c3-373d-4122-9d4b-45814a832025
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/988c408a-99dc-47e6-b7c4-efbf4bf8dc3c>
   PrefabRemaps:
     []
@@ -1461,6 +1663,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> a4de4ce7-f468-4966-8a06-e29eea60c023
+  Components:
+    []
+- !<SceneObject/9991e3e0-bdf8-41c1-a03f-92d95f75af7c>
+  PrefabRemaps:
+    []
+  Name: Instruction
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -45.000000, z: -120.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/9c3a7929-faa9-4369-a85c-c75a6ab4eee7>
@@ -1494,6 +1711,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/9dcd3e03-eea6-4d1d-8dd1-9dd89e3afbbe>
+  PrefabRemaps:
+    []
+  Name: 9v9 Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/9e373d68-993f-4c8f-83a0-6644f1d9fefd>
   PrefabRemaps:
     []
@@ -1522,6 +1754,21 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 46ea93d6-d161-4453-9064-6ac11e1d6523
+  Components:
+    []
+- !<SceneObject/a3c648bd-06f7-48e7-a19a-a0cff77ff8c6>
+  PrefabRemaps:
+    []
+  Name: Use Stand-in Trolley Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
   Components:
     []
 - !<SceneObject/a4b1ce71-4840-4493-bc52-58f3c13933e1>
@@ -1663,6 +1910,41 @@
     - !<own> f6687ab7-52ac-408d-a892-8a9559125450
   Components:
     []
+- !<SceneObject/ad3ae4f3-a371-4324-b6bb-77021cee437a>
+  PrefabRemaps:
+    []
+  Name: 5v5 Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<RenderMeshVisual/ad866084-4d51-4314-84cb-bec4181eae2e>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 900237bd-837c-4709-b3e6-9b71fae1c86e
+  Mesh: !<reference> 28c1e5ee-9e5f-470a-87d3-86acef20da1e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
   PrefabRemaps:
     []
@@ -1708,6 +1990,34 @@
     - !<own> 23018601-1041-4785-a20e-9ad5ab722f95
   Components:
     []
+- !<ScriptComponent/b51888b3-96d1-4dc6-99db-2eeeadb5fb0e>
+  PrefabRemaps:
+    []
+  Name: ChalklineUI
+  Enabled: true
+  ScriptAsset: !<reference> 949ef399-3c7e-4060-a157-7b36a351e88d
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      controller: !<MappingBased.AssignableType_1> 14fb9f14-2a28-4b5c-83e3-f7cfd3ee3d02
+      formatGroup: !<reference.SceneObject> 08e0ee61-bd0d-48b1-9ed8-d3a67b7687d0
+      button5v5: !<reference.SceneObject> ad3ae4f3-a371-4324-b6bb-77021cee437a
+      button7v7: !<reference.SceneObject> f5698322-466d-4e30-afa7-d3a4690ac655
+      button9v9: !<reference.SceneObject> 9dcd3e03-eea6-4d1d-8dd1-9dd89e3afbbe
+      button11v11: !<reference.SceneObject> fcf00b0c-227c-43ce-8aca-eccd88091bf8
+      checkGroup: !<reference.SceneObject> f858942a-2556-4162-be6e-e2ad9a85927e
+      flipButton: !<reference.SceneObject> 5b334f1d-bed4-4391-a80d-a7cf07e93890
+      redoButton: !<reference.SceneObject> 5f5fc32c-3876-46ab-bbe8-27ccc7ae4ca0
+      looksRightButton: !<reference.SceneObject> ed63384a-8b45-4969-b9d1-1d4b0b122d2e
+      calibrateGroup: !<reference.SceneObject> 789c3adc-ddd1-4169-ac56-72fe4572473b
+      trolleyButton: !<reference.SceneObject> a3c648bd-06f7-48e7-a19a-a0cff77ff8c6
+      instruction: !<reference.SceneObject> 9991e3e0-bdf8-41c1-a03f-92d95f75af7c
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/b54dc8b5-dbcf-4fcc-a310-fb436127cc60>
   PrefabRemaps:
     []
@@ -1843,6 +2153,24 @@
     []
   Components:
     []
+- !<SceneObject/bf32a0ed-6ba9-4fdd-a5bb-63add2f33f6e>
+  PrefabRemaps:
+    []
+  Name: Chalkline UI
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 08e0ee61-bd0d-48b1-9ed8-d3a67b7687d0
+    - !<own> f858942a-2556-4162-be6e-e2ad9a85927e
+    - !<own> 789c3adc-ddd1-4169-ac56-72fe4572473b
+    - !<own> 9991e3e0-bdf8-41c1-a03f-92d95f75af7c
+  Components:
+    - !<own> b51888b3-96d1-4dc6-99db-2eeeadb5fb0e
 - !<ScriptComponent/c8e031d3-a8a1-468a-a419-427f8556de4c>
   PrefabRemaps:
     []
@@ -2036,6 +2364,21 @@
     - !<own> bbcbfc17-8d65-4333-bce1-6f7239f690b8
   Components:
     []
+- !<SceneObject/d747a486-09af-4f5e-a418-5983f1a06782>
+  PrefabRemaps:
+    []
+  Name: Trolley body
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 15.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 50.000000, y: 30.000000, z: 40.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ad866084-4d51-4314-84cb-bec4181eae2e
 - !<SceneObject/d9071294-12e8-425f-98f1-bf308a02639e>
   PrefabRemaps:
     []
@@ -2254,6 +2597,21 @@
     Fingers_length: 0.000000
     Thumb_inflate: 0.000000
     Thumb_length: 0.000000
+- !<SceneObject/ed63384a-8b45-4969-b9d1-1d4b0b122d2e>
+  PrefabRemaps:
+    []
+  Name: Looks Right Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/f0394c5d-4c44-4c65-a77c-e1c7e05ca905>
   PrefabRemaps:
     []
@@ -2285,6 +2643,106 @@
   Components:
     - !<own> d3e2fbc5-8795-4913-9af6-c8626f8e6d9c
     - !<own> 275aeb4d-77ac-4b1b-811e-907652542110
+- !<Text/f4b6c823-9d75-43ab-a7d2-73a9ae0f3b8a>
+  PrefabRemaps:
+    []
+  Name: Text
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Text: "stand-in, preview only"
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
+  Editable: false
+  ShowEditingPreview: true
+  TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
+  SizeToFit: false
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
+  LayoutRect:
+    left: -7.500000
+    bottom: -2.250000
+    right: 7.500000
+    top: 2.250000
+  DebugRenderLayoutRect: false
+  OverflowVertical: Overflow
+  OverflowHorizontal: Overflow
+  Fill: !<TextFill>
+    Mode: Solid
+    Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    Texture: !<reference> 00000000-0000-0000-0000-000000000000
+    ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    TileCount: 5.000000
+    TileZone: Rect
+    TextureStretch: FitWidth
+  BlendMode: PremultipliedAlphaAuto
+  Outline: !<OutlineSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Size: 0.250000
+  Dropshadow: !<DropshadowSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    OffsetX: 0.250000
+    OffsetY: 0.250000
+  Background: !<BackgroundSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Margins:
+      left: 0.000000
+      bottom: 0.000000
+      right: 0.000000
+      top: 0.000000
+    CornerRadius: 0.000000
+  AdvancedLayout: !<TextAdvancedLayout>
+    ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+    LetterSpacing: 0.000000
+    LineSpacing: 1.000000
+    CapitalizationOverride: None
+  DepthTest: false
+  TwoSided: false
+- !<SceneObject/f5698322-466d-4e30-afa7-d3a4690ac655>
+  PrefabRemaps:
+    []
+  Name: 7v7 Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/f5d74682-203a-4970-81ea-9fa7b88c96bb>
   PrefabRemaps:
     - 0847d2bb-a13f-4c4a-a404-169f67308f6f: d4da8107-4c33-4f45-469e-e20df6a6ac7e
@@ -2364,6 +2822,38 @@
     - !<own> a7526b33-fca3-4f28-8e32-b0e9aa13c4b4
   Components:
     []
+- !<SceneObject/f858942a-2556-4162-be6e-e2ad9a85927e>
+  PrefabRemaps:
+    []
+  Name: Check Buttons
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -22.000000, z: -100.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5b334f1d-bed4-4391-a80d-a7cf07e93890
+    - !<own> 5f5fc32c-3876-46ab-bbe8-27ccc7ae4ca0
+    - !<own> ed63384a-8b45-4969-b9d1-1d4b0b122d2e
+  Components:
+    []
+- !<SceneObject/fad596e5-603d-4ca6-9b3c-0d63b27b53ba>
+  PrefabRemaps:
+    []
+  Name: Grass
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3300.000000, y: 1.000000, z: 4300.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 96b38876-a887-4754-b9d3-39b294185f21
 - !<SceneObject/fcc185fc-4e88-4e9e-9c71-40bd83b1b0ed>
   PrefabRemaps:
     []
@@ -2379,6 +2869,36 @@
     - !<own> 2dae2a27-8ce6-466a-8bff-622195c1b3a8
   Components:
     []
+- !<SceneObject/fcf00b0c-227c-43ce-8aca-eccd88091bf8>
+  PrefabRemaps:
+    []
+  Name: 11v11 Button
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/fd483125-3fc6-4aa3-ab5e-3c1035e20cb9>
+  PrefabRemaps:
+    []
+  Name: Chalkline Controller
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 14fb9f14-2a28-4b5c-83e3-f7cfd3ee3d02
 - !<SceneObject/fe93d992-1114-4f1f-8bef-0a0bbd75747d>
   PrefabRemaps:
     []
@@ -2392,5 +2912,22 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> bb75b5ea-8baf-4d8d-bcf8-49bd79873881
+  Components:
+    []
+- !<SceneObject/fecf979d-84f8-4955-9c48-f2f32f38b681>
+  PrefabRemaps:
+    []
+  Name: Stand-ins (preview only)
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1048a4ec-967f-4b1e-a162-ea38a7e9f71d
+    - !<own> 59cfe287-c110-43f1-bc48-0fd4d169ca11
+    - !<own> 2e8b0826-0f18-45da-b04c-c0cf8a71e8a1
   Components:
     []
