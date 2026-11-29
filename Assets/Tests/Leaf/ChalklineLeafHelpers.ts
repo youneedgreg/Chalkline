@@ -4,8 +4,16 @@
 
 import { DefaultLeafInteractor } from "Leaf.lspkg/Interactors/interactor/DefaultLeafInteractor";
 import { findInteractableByName } from "Leaf.lspkg/Interactors/InteractableUtils";
-import { findSceneObjectByName, sleep } from "Leaf.lspkg/Utils/common/Utils";
+import { findSceneObjectByName, nextFrame, sleep } from "Leaf.lspkg/Utils/common/Utils";
+import { HeadPose } from "../../Scripts/Core/ChalklineEngine";
+import { Vec2, normalize, sub } from "../../Scripts/Core/ChalkMath";
+import { stepPath } from "../../Scripts/Core/Route";
+import { toWorld } from "../../Scripts/Core/SetOut";
 import { ChalklineController } from "../../Scripts/Lens/ChalklineController";
+import { TimedPose } from "../../Scripts/Lens/PoseSources";
+
+/** The scripted walks run at 30 poses a second of simulated time, as in the Node tests. */
+export const WALK_DT = 1 / 30;
 
 /** The stand-in field's top surface (its collider is 2 cm thick around y = -173). */
 export const GROUND_Y = -172;
@@ -69,4 +77,62 @@ export function signedDistance(p: vec3, a: vec3, b: vec3, inside: vec3): number 
   const d = p.sub(a).dot(n);
   const s = inside.sub(a).dot(n);
   return s >= 0 ? d : -d;
+}
+
+/** Set out 5v5, press Looks right, then Use stand-in trolley: the wheel is 90 cm ahead of the eyes. */
+export async function startMarking(): Promise<ChalklineController> {
+  const c = await setOut5v5();
+  await press("Looks Right Button");
+  await press("Use Stand-in Trolley Button");
+  if (c.mode !== "mark") throw new Error(`Expected mark, got ${c.mode}`);
+  return c;
+}
+
+/**
+ * The core's scripted poses stand on y = 0; the stand-in field is at GROUND_Y. Lift them onto it so
+ * the eyes are 1.6 m above the grass, and give each its share of simulated time.
+ */
+export function onField(poses: HeadPose[]): TimedPose[] {
+  return poses.map((p) => ({ pose: { position: { x: p.position.x, y: p.position.y + GROUND_Y, z: p.position.z }, forward: p.forward }, dt: WALK_DT }));
+}
+
+/** Play a simulated walk and wait until every pose has gone through the engine. */
+export async function walk(c: ChalklineController, poses: HeadPose[], perFrame: number, maxSeconds = 120): Promise<void> {
+  c.playWalk(onField(poses), perFrame);
+  const t0 = getTime();
+  while (c.walkRemaining > 0) {
+    if (getTime() - t0 > maxSeconds) throw new Error(`Walk still running after ${maxSeconds} s (${c.walkRemaining} poses left)`);
+    await nextFrame();
+  }
+  await nextFrame();
+}
+
+/** Hold one head pose (lifted onto the field) for `seconds` of preview time. */
+export async function holdOnField(c: ChalklineController, p: HeadPose, seconds: number): Promise<void> {
+  c.holdPose(onField([p])[0].pose);
+  await sleep(seconds * 1000);
+}
+
+/** Route step k's wheel path in world terms, and its direction at the start. */
+export function stepLine(c: ChalklineController, k: number): { path: Vec2[]; dir: Vec2; id: string } {
+  const plan = c.pitchPlan;
+  const f = c.pitchFrame;
+  const route = c.routePlan;
+  if (!plan || !f || !route) throw new Error("No pitch to walk");
+  const st = route.steps[k];
+  const path = stepPath(plan, st).map((p) => toWorld(f, p));
+  const dir = path.length > 1 ? normalize(sub(path[1], path[0])) : { x: 0, z: -1 };
+  return { path, dir, id: st.id };
+}
+
+export function isOn(name: string): boolean {
+  const o = findSceneObjectByName(name);
+  if (!o) throw new Error(`${name} not found`);
+  return o.enabled;
+}
+
+export function textOf(name: string): string {
+  const o = findSceneObjectByName(name);
+  if (!o) throw new Error(`${name} not found`);
+  return (o.getComponent("Component.Text") as Text).text;
 }
