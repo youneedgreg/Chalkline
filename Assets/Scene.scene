@@ -490,6 +490,7 @@
       standInField: !<reference.SceneObject> 1048a4ec-967f-4b1e-a162-ea38a7e9f71d
       standInTrolley: !<reference.SceneObject> 59cfe287-c110-43f1-bc48-0fd4d169ca11
       posesPerFrame: !<float> 8.000000
+      chime: !<reference.AudioTrackAsset> 461fe8ef-bd83-4a3a-be2f-1866da9ceb26
   ScriptTypes:
     "":
       {}

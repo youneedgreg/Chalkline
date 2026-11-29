@@ -30,6 +30,7 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     cameraObject: false
+    chime: false
     drawRoot: false
     lineMaterial: false
     posesPerFrame: false
@@ -52,6 +53,7 @@
       standInField: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       standInTrolley: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       posesPerFrame: !<float> 8.000000
+      chime: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -63,3 +65,4 @@
     - '// @input SceneObject standInField {"hint":"The stand-in grass field; pinches on it land on the ground (preview)"}'
     - "// @input SceneObject standInTrolley {\"hint\":\"The stand-in trolley, in place of the marker's wheel (preview)\"}"
     - '// @input float posesPerFrame = 8 {"hint":"Scripted poses replayed per preview frame (time compression for simulated walks)"}'
+    - '// @input Asset.AudioTrackAsset chime {"hint":"A short chime, played when the next start is out of view and the edge arrow appears"}'

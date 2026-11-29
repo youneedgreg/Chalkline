@@ -18,6 +18,8 @@ import { CameraPoseSource, PoseSource, ScriptedPoseSource, TimedPose } from "./P
 const TAG = "[Chalkline]";
 /** The stand-in trolley sits this far ahead of the eyes, where the marker's wheel would be. */
 const TROLLEY_AHEAD_CM = 90;
+/** The chime doesn't repeat sooner than this, however often the edge arrow comes and goes. */
+const CHIME_GAP_S = 4;
 
 @component
 export class ChalklineController extends BaseScriptComponent {
@@ -49,6 +51,11 @@ export class ChalklineController extends BaseScriptComponent {
   @hint("Scripted poses replayed per preview frame (time compression for simulated walks)")
   posesPerFrame: number = 8;
 
+  @input
+  @allowUndefined
+  @hint("A short chime, played when the next start is out of view and the edge arrow appears")
+  chime: AudioTrackAsset;
+
   private engine = new ChalklineEngine();
   private cameraT: Transform;
   private cameraPose: CameraPoseSource;
@@ -61,12 +68,20 @@ export class ChalklineController extends BaseScriptComponent {
   private onDevice = false;
   private worldQuery: HitTestSession | null = null;
   private walkPerFrame: number | null = null;
+  private audio: AudioComponent | null = null;
+  private arrowWasShown = false;
+  private sinceChimeS = Infinity;
+  private chimes = 0;
 
   onAwake(): void {
     this.cameraT = this.cameraObject.getTransform();
     this.cameraPose = new CameraPoseSource(this.cameraT);
     this.view = new PitchView(this.drawRoot, this.lineMaterial, this.cameraT);
     this.onDevice = !global.deviceInfoSystem.isEditor();
+    if (this.chime) {
+      this.audio = this.sceneObject.createComponent("Component.AudioComponent") as AudioComponent;
+      this.audio.audioTrack = this.chime;
+    }
     if (this.onDevice && this.standIns) this.standIns.enabled = false;
 
     if (this.standInField && !this.onDevice) {
@@ -172,6 +187,11 @@ export class ChalklineController extends BaseScriptComponent {
     return this.engine.routePlan;
   }
 
+  /** How many times the chime has played. */
+  get chimeCount(): number {
+    return this.chimes;
+  }
+
   /** The pitch's outer corners A, B, C, D in world centimetres, from the engine's frame and plan. */
   get corners(): Vec2[] | null {
     const f = this.engine.pitchFrame;
@@ -205,6 +225,20 @@ export class ChalklineController extends BaseScriptComponent {
     }
     this.view.draw(this.last, this.corners, this.pinchB, dt);
     this.placeTrolley();
+    this.chimeIfNeeded(dt);
+  }
+
+  /** Something needs attention out of view: the edge arrow has just appeared. */
+  private chimeIfNeeded(dt: number): void {
+    this.sinceChimeS += dt;
+    const shown = this.last !== null && this.last.edgeArrowRad !== null;
+    if (shown && !this.arrowWasShown && this.sinceChimeS >= CHIME_GAP_S) {
+      this.chimes++;
+      this.sinceChimeS = 0;
+      if (this.audio) this.audio.play(1);
+      print(`${TAG} chime`);
+    }
+    this.arrowWasShown = shown;
   }
 
   private currentPose(): HeadPose {
